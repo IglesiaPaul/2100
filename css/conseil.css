@@ -1,0 +1,36 @@
+/* Pages Conseil et Bureau */
+.conseil { max-width: 1000px; margin: 2rem auto; padding: 0 1.5rem; }
+.conseil h1 { font-size: 2rem; line-height: 1.2; color: #1b4d3e; max-width: 24ch; text-wrap: balance; }
+.conseil h2 { font-size: 1.4rem; color: #1b4d3e; margin-bottom: 0.5rem; }
+.conseil .lead { font-size: 1.1rem; max-width: 62ch; margin: 1rem 0 1.5rem; }
+.conseil .steps { margin: 0 0 2rem 1.3rem; max-width: 62ch; }
+.conseil .steps li { margin-bottom: 0.4rem; }
+.conseil .panel {
+    background: rgba(255, 255, 255, 0.85); border: 1px solid rgba(80, 140, 100, 0.3);
+    border-radius: 20px; padding: 1.5rem; margin-bottom: 1.5rem; scroll-margin-top: 6rem;
+}
+.conseil .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+.conseil .wide { grid-column: 1 / -1; }
+.conseil label { display: block; font-weight: 600; font-size: 0.9rem; }
+.conseil label small { font-weight: 400; color: #4a665b; }
+.conseil input, .conseil select, .conseil textarea {
+    display: block; width: 100%; margin-top: 0.3rem; padding: 0.6rem 0.8rem; font: inherit;
+    font-weight: 400; color: inherit; background: #fff; border: 1px solid #8aa99a; border-radius: 10px;
+}
+.conseil textarea { min-height: 8rem; resize: vertical; }
+.conseil :is(input, select, textarea, button, a, summary):focus-visible { outline: 3px solid #1e6b34; outline-offset: 2px; }
+.conseil .trap { position: absolute; left: -9999px; }
+.conseil .btn { font: inherit; font-weight: 600; background: #1e6b34; }
+.conseil .btn-outline { background: transparent; }
+.conseil .btn:disabled { opacity: 0.6; cursor: wait; }
+.conseil .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin-top: 1rem; }
+.conseil .fine { font-size: 0.85rem; color: #3d5a4e; max-width: 70ch; }
+.conseil .msg:empty { display: none; }
+.conseil .msg { margin-top: 1rem; padding: 0.8rem 1rem; border-radius: 10px; background: #e0f0e5; }
+.conseil .msg.error { background: #fdeaea; color: #8f1d1d; }
+.conseil [hidden] { display: none !important; }
+.conseil details { border-top: 1px solid rgba(80, 140, 100, 0.3); padding: 0.8rem 0; }
+.conseil summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+.conseil .quote { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0.8rem 0; }
+.conseil .state { font-weight: 400; font-size: 0.8rem; background: #e0f0e5; border-radius: 20px; padding: 0.15rem 0.6rem; }
+@media (max-width: 640px) { .conseil .fields { grid-template-columns: 1fr; } }

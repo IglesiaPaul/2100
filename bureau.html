@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Bureau · Conseil en géopolitique</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/conseil.css">
+</head>
+<body>
+    <script src="js/nav.js"></script>
+    <main class="conseil">
+        <h1>Bureau</h1>
+        <div class="msg" id="msg" role="status"></div>
+
+        <form class="panel" id="login" hidden>
+            <h2>Se connecter</h2>
+            <div class="fields">
+                <label>Votre e-mail <input name="email" type="email" required autocomplete="username"></label>
+                <label>Votre mot de passe <input name="password" type="password" required autocomplete="current-password"></label>
+            </div>
+            <div class="actions"><button class="btn">Se connecter</button></div>
+        </form>
+
+        <div id="desk" hidden>
+            <div class="actions" style="margin-bottom:1rem"><button class="btn btn-outline" id="logout">Se déconnecter</button></div>
+            <section class="panel"><h2>Questions</h2><div id="questions"></div></section>
+            <section class="panel"><h2>Consultants</h2><div id="consultants"></div></section>
+        </div>
+    </main>
+    <script src="js/conseil-config.js"></script>
+    <script src="js/bureau.js"></script>
+</body>
+</html>
