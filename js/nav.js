@@ -7,6 +7,7 @@
                 <div class="nav-links">
                     <a href="index.html">Accueil</a>
                     <a href="programme.html">📋 Le programme</a>
+                    <a href="geopolitique.html">🌍 Géopolitique</a>
                     <a href="a-propos.html">À propos</a>
                     <a href="lab.html" style="font-weight: bold;">🔬 Lab</a>
                 </div>

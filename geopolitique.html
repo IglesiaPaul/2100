@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Géopolitique des partis français · Solarpunk/France2100</title>
+    <meta name="description" content="Dix partis français comparés sur huit dossiers géopolitiques avant la présidentielle de 2027, avec des positions datées et sourcées.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(145deg, #eaf7e8 0%, #d4e9d0 100%);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
+            color: #1e2f2c;
+        }
+        .geo { max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem; }
+        .panel {
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(80, 140, 100, 0.3);
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .hero { text-align: center; padding: 2rem; }
+        .hero h1 { font-size: 2rem; line-height: 1.2; color: #1b4d3e; margin-bottom: 0.5rem; }
+        .hero p { max-width: 720px; margin: 0 auto; color: #2c4a3e; }
+        .maj { font-size: 0.85rem; margin-top: 0.75rem !important; }
+        .geo h2 { scroll-margin-top: 190px; font-size: 1.5rem; color: #1b4d3e; margin: 2.5rem 0 0.35rem; }
+        .geo h3 { color: #1b4d3e; }
+        .intro { color: #2c4a3e; margin-bottom: 1rem; max-width: 760px; }
+        .constats { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+        .constats .panel { margin: 0; }
+        .constats h3 { font-size: 1.05rem; line-height: 1.3; margin-bottom: 0.4rem; }
+        .constats p { font-size: 0.92rem; }
+        .onglets { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+        .onglets button {
+            font: inherit; font-size: 0.88rem; cursor: pointer; color: #1e4d3a;
+            background: rgba(255, 255, 255, 0.7); border: 1px solid #8fc0a9;
+            border-radius: 40px; padding: 0.45rem 0.95rem;
+        }
+        .onglets button:hover { background: #fff; }
+        .onglets button[aria-pressed="true"] { background: #1e6b34; border-color: #1e6b34; color: #fff; }
+        .geo a { color: #1c6b4c; }
+        .geo :focus-visible { outline: 3px solid #1f6f8b; outline-offset: 2px; }
+        .familles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; align-items: start; }
+        .famille-titre, .puce {
+            display: inline-block; border-radius: 10px; color: #fff; font-weight: 600;
+        }
+        .famille-titre { display: block; padding: 0.5rem 0.8rem; font-size: 0.92rem; margin-bottom: 0.75rem; }
+        .puce { padding: 0.2rem 0.55rem; font-size: 0.75rem; line-height: 1.3; }
+        .g-a { background: #1f6079; }
+        .g-b { background: #855400; }
+        .g-c { background: #663a96; }
+        .g-x { background: #e3e8e3; color: #44524c; }
+        .position { background: #fff; border: 1px solid rgba(80, 140, 100, 0.25); border-radius: 16px; padding: 0.9rem; margin-bottom: 0.75rem; }
+        .position h4 { font-size: 0.98rem; color: #1b4d3e; }
+        .position .qui { font-size: 0.8rem; color: #47615a; }
+        .position p { font-size: 0.9rem; margin: 0.4rem 0; }
+        .meta { font-size: 0.78rem; color: #47615a; overflow-wrap: anywhere; }
+        .drapeau { display: inline-block; border: 1px solid #a06a10; color: #7a4d00; border-radius: 8px; padding: 0 0.4rem; font-weight: 600; margin-right: 0.3rem; }
+        .vide { font-size: 0.88rem; color: #47615a; }
+        .defile { overflow-x: auto; border-radius: 20px; border: 1px solid rgba(80, 140, 100, 0.3); background: #fff; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+        th, td { text-align: left; vertical-align: top; padding: 0.6rem; border-bottom: 1px solid #dfeadf; }
+        thead th { background: #eef6ee; color: #1b4d3e; font-size: 0.8rem; }
+        tbody th { color: #1b4d3e; position: sticky; left: 0; background: #fff; }
+        #matrice table { min-width: 1050px; }
+        #matrice .puce { border: 0; font: inherit; font-size: 0.75rem; font-weight: 600; line-height: 1.3; text-align: left; cursor: pointer; }
+        #votes table { min-width: 940px; }
+        .v-pour { color: #1f6079; font-weight: 700; }
+        .v-contre { color: #663a96; font-weight: 700; }
+        .v-abstention { color: #855400; font-weight: 700; }
+        .choix { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+        .choix label { font-weight: 600; font-size: 0.88rem; color: #1b4d3e; }
+        .choix select { display: block; font: inherit; margin-top: 0.25rem; padding: 0.5rem 0.75rem; border-radius: 12px; border: 1px solid #8fc0a9; background: #fff; color: inherit; max-width: 100%; }
+        .duel { border-top: 1px solid #cfe2d2; padding-top: 1rem; margin-top: 1rem; }
+        .duel-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.5rem; }
+        .duel .position { margin: 0; }
+        .partis { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+        .partis .panel { margin: 0; }
+        .partis p { font-size: 0.9rem; margin-top: 0.5rem; }
+        .partis .note { font-size: 0.82rem; color: #47615a; }
+        .methode li { margin: 0 0 0.5rem 1.2rem; }
+        footer { text-align: center; margin-top: 3rem; padding: 1.5rem; color: #3a6b58; border-top: 1px solid rgba(60, 110, 80, 0.2); font-size: 0.85rem; }
+        @media (max-width: 800px) {
+            .geo { padding: 0 1rem; }
+            .hero h1 { font-size: 1.5rem; }
+            .panel { padding: 1.1rem; border-radius: 22px; }
+            .familles, .duel-cols { grid-template-columns: minmax(0, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <script src="js/nav.js"></script>
+
+    <main class="geo">
+        <div class="panel hero">
+            <h1>🌍 Géopolitique des partis français</h1>
+            <p>Dix partis, huit dossiers internationaux, une même grille de lecture. Chaque position est datée et renvoie à sa source, pour comparer ce que les partis disent et ce qu'ils votent.</p>
+            <p class="maj" id="maj"></p>
+        </div>
+
+        <h2>L'essentiel</h2>
+        <p class="intro">Quatre constats tirés de la comparaison. Ce sont des lectures de la rédaction du site, à vérifier dans le détail plus bas.</p>
+        <div class="constats">
+            <div class="panel"><h3>L'Ukraine divise la gauche</h3><p>PS, Place publique et Écologistes veulent maintenir ou renforcer l'aide, comme Renaissance, Horizons et LR. LFI et le PCF donnent la priorité à la négociation.</p></div>
+            <div class="panel"><h3>Quatre partis opposés visent le même commandement</h3><p>LFI, PCF, RN et Reconquête veulent quitter le commandement intégré de l'OTAN. Seuls les deux premiers veulent ensuite quitter l'Alliance.</p></div>
+            <div class="panel"><h3>Le Proche-Orient, lui, reforme les blocs</h3><p>Les quatre partis de gauche demandent de suspendre l'accord UE-Israël. RN, Reconquête et Nouvelle Énergie rejettent la reconnaissance de la Palestine.</p></div>
+            <div class="panel"><h3>Le Mercosur n'a presque aucun défenseur</h3><p>Neuf partis sur dix refusent l'accord, au moins en l'état. Pour Horizons, nous n'avons pas trouvé de position explicite.</p></div>
+        </div>
+
+        <h2 id="themes">Dossier par dossier</h2>
+        <p class="intro">Choisissez un dossier pour voir comment les partis se répartissent. Les trois familles sont un classement de la rédaction, pas une étiquette revendiquée par les partis.</p>
+        <div class="onglets" id="onglets" role="group" aria-label="Choisir un dossier"></div>
+        <section class="panel" id="theme" aria-live="polite"></section>
+
+        <h2>Vue d'ensemble</h2>
+        <p class="intro">Cliquez sur une case pour ouvrir le dossier. L'astérisque signale une position ancienne ou partielle. Les couleurs n'ont de sens que dans une même colonne.</p>
+        <div class="defile" id="matrice" tabindex="0" role="region" aria-label="Tableau des positions par parti et par dossier"></div>
+
+        <h2>Comparer deux partis</h2>
+        <div class="panel">
+            <div class="choix">
+                <label>Premier parti <select id="partiA"></select></label>
+                <label>Second parti <select id="partiB"></select></label>
+            </div>
+            <div id="duel" aria-live="polite"></div>
+        </div>
+
+        <h2>Les lignes en une phrase</h2>
+        <p class="intro">Ces résumés sont ceux de la rédaction.</p>
+        <div class="partis" id="partis"></div>
+
+        <h2>Ce que les députés ont voté</h2>
+        <p class="intro">Position majoritaire de chaque groupe à l'Assemblée. Les groupes ne recouvrent pas exactement les partis : le groupe Écologiste et Social, le groupe GDR et le groupe socialiste comptent aussi des élus d'autres formations. Reconquête et Nouvelle Énergie n'ont pas de groupe.</p>
+        <div class="defile" id="votes" tabindex="0" role="region" aria-label="Tableau des votes"></div>
+
+        <h2>Contexte, méthode et limites</h2>
+        <div class="panel methode">
+            <ul>
+                <li><strong>Calendrier.</strong> Le premier tour de la présidentielle est prévu le 11 avril 2027 et le second le 25 avril (<a href="https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/" target="_blank" rel="noopener">Toute l'Europe</a>). Les candidatures ne sont pas encore validées et les programmes évoluent.</li>
+                <li><strong>Sélection.</strong> La page couvre les principales formations qui ont un candidat déclaré, ainsi que Les Écologistes. Elle ne couvre ni tous les partis ni tous les candidats.</li>
+                <li><strong>Sources.</strong> Programmes officiels et votes d'abord, presse ensuite. Quelques positions proviennent d'un article de presse et non d'un texte du parti.</li>
+                <li><strong>Accord LFI-Écologistes.</strong> Il est plus prudent que le programme de LFI sur l'OTAN et l'Ukraine. La ligne qui s'appliquerait en cas de victoire reste discutée ; nous affichons le programme de chaque parti et signalons l'écart.</li>
+                <li><strong>Positions anciennes ou partielles.</strong> Elles sont signalées. Pour Reconquête, la plupart datent de 2022 ou de 2024.</li>
+                <li><strong>Absence de position trouvée.</strong> Cela ne prouve pas que le parti n'en a pas. Nous préférons une case vide à une supposition.</li>
+                <li><strong>Lien avec le site.</strong> Le reste du site présente « L'Avenir en commun » dans une édition antérieure. Cette page utilise l'édition de novembre 2026, et certaines mesures peuvent donc différer.</li>
+            </ul>
+        </div>
+
+        <footer>Initiative citoyenne indépendante, sans lien avec les partis cités.</footer>
+    </main>
+
+    <script src="js/geopolitique.js"></script>
+    <script>
+        const $ = id => document.getElementById(id);
+        const parti = id => geoPartis.find(p => p.id === id);
+        const statuts = { ancien: "Position ancienne", partiel: "Position partielle", manquant: "Non documenté" };
+        const familleDe = (t, pos) => pos.statut === "manquant" ? null : pos.g;
+        const libelle = (t, pos) => familleDe(t, pos) ? t.groupes[pos.g] : "Non documenté";
+        const liens = cles => cles.map(k => `<a href="${geoSources[k][1]}" target="_blank" rel="noopener">${geoSources[k][0]}</a>`).join(" · ");
+
+        function cartePosition(p, t, avecFamille) {
+            const pos = geoPositions[p.id][t.id];
+            const drapeau = pos.statut && !(avecFamille && pos.statut === "manquant") ? `<span class="drapeau">${statuts[pos.statut]}</span>` : "";
+            return `<article class="position">
+                <h4>${p.nom}</h4>
+                <div class="qui">${p.candidat}</div>
+                ${avecFamille ? `<span class="puce g-${familleDe(t, pos) || "x"}">${libelle(t, pos)}</span>` : ""}
+                <p>${pos.t}</p>
+                <div class="meta">${drapeau}${pos.d} · ${liens(pos.s)}</div>
+            </article>`;
+        }
+
+        function afficherTheme(id, defiler) {
+            const t = geoThemes.find(x => x.id === id) || geoThemes[0];
+            document.querySelectorAll("#onglets button").forEach(b => b.setAttribute("aria-pressed", b.dataset.theme === t.id));
+            const colonne = g => geoPartis.filter(p => familleDe(t, geoPositions[p.id][t.id]) === g).map(p => cartePosition(p, t)).join("");
+            const sans = colonne(null);
+            const mesures = t.mesures.map(n => `<a href="mesure.html?id=${n}">mesure ${n}</a>`).join(", ");
+            $("theme").innerHTML = `<h3>${t.icone} ${t.nom}</h3>
+                <p><strong>${t.question}</strong></p>
+                <p>${t.lecture}</p>
+                <div class="familles">${["a", "b", "c"].map(g => `<div>
+                    <div class="famille-titre g-${g}">${t.groupes[g]}</div>
+                    ${colonne(g) || `<p class="vide">Aucun parti classé ici.</p>`}</div>`).join("")}</div>
+                ${sans ? `<div class="famille-titre g-x">Non documenté</div>${sans}` : ""}
+                ${mesures ? `<p class="meta">À lire sur le site, dans l'édition antérieure de L'Avenir en commun : ${mesures}.</p>` : ""}`;
+            if (defiler) {
+                history.replaceState(null, "", "#" + t.id);
+                $("themes").scrollIntoView({ block: "start" });
+            }
+        }
+
+        function afficherDuel() {
+            const a = parti($("partiA").value), b = parti($("partiB").value);
+            if (a === b) {
+                $("duel").innerHTML = `<p class="vide">Choisissez deux partis différents.</p>`;
+                return;
+            }
+            $("duel").innerHTML = `<p class="vide">Deux partis peuvent être classés dans la même famille pour des raisons opposées : lisez le détail avant de conclure à une proximité.</p>
+                ${geoThemes.map(t => `<div class="duel"><h3>${t.icone} ${t.nom}</h3><div class="duel-cols">${cartePosition(a, t, true)}${cartePosition(b, t, true)}</div></div>`).join("")}`;
+        }
+
+        $("maj").textContent = "Mise à jour : " + new Date(geoMaj + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+        $("onglets").innerHTML = geoThemes.map(t => `<button type="button" data-theme="${t.id}">${t.icone} ${t.nom}</button>`).join("");
+        $("onglets").addEventListener("click", e => {
+            const b = e.target.closest("button");
+            if (b) { afficherTheme(b.dataset.theme); history.replaceState(null, "", "#" + b.dataset.theme); }
+        });
+
+        $("matrice").innerHTML = `<table><thead><tr><th scope="col">Parti</th>${geoThemes.map(t => `<th scope="col">${t.icone} ${t.nom}</th>`).join("")}</tr></thead>
+            <tbody>${geoPartis.map(p => `<tr><th scope="row">${p.sigle}</th>${geoThemes.map(t => {
+                const pos = geoPositions[p.id][t.id];
+                const reserve = pos.statut && pos.statut !== "manquant";
+                return `<td><button type="button" class="puce g-${familleDe(t, pos) || "x"}" data-theme="${t.id}"${reserve ? ` title="${statuts[pos.statut]}"` : ""}>${libelle(t, pos)}${reserve ? " *" : ""}</button></td>`;
+            }).join("")}</tr>`).join("")}</tbody></table>`;
+        $("matrice").addEventListener("click", e => {
+            const b = e.target.closest("button");
+            if (b) afficherTheme(b.dataset.theme, true);
+        });
+
+        const options = geoPartis.map(p => `<option value="${p.id}">${p.nom}</option>`).join("");
+        ["partiA", "partiB"].forEach(id => { $(id).innerHTML = options; $(id).addEventListener("change", afficherDuel); });
+        $("partiA").value = "lfi";
+        $("partiB").value = "ps";
+
+        $("partis").innerHTML = geoPartis.map(p => `<div class="panel"><h3>${p.nom}</h3><div class="meta">${p.candidat}</div><p>${p.ligne}</p>${p.note ? `<p class="note">${p.note}</p>` : ""}</div>`).join("");
+
+        const votants = geoPartis.filter(p => p.an);
+        const nomVote = { pour: "Pour", contre: "Contre", abstention: "Abst." };
+        $("votes").innerHTML = `<table><thead><tr><th scope="col">Vote</th>${votants.map(p => `<th scope="col" title="Groupe ${p.an}">${p.sigle}</th>`).join("")}<th scope="col">Résultat</th></tr></thead>
+            <tbody>${geoVotes.map(v => `<tr><th scope="row">${v.titre}<div class="meta">${v.date} · ${v.portee}<br>${liens([v.source])}</div></th>
+                ${votants.map(p => `<td class="v-${v.sens[p.id]}">${nomVote[v.sens[p.id]]}</td>`).join("")}
+                <td>${v.total[0]} pour, ${v.total[1]} contre, ${v.total[2]} abst.</td></tr>`).join("")}</tbody></table>`;
+
+        afficherTheme(location.hash.slice(1));
+        afficherDuel();
+    </script>
+</body>
+</html>
